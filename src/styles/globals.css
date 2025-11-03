@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 255 255;
+  --fg: 15 23 42;
+  --surface: 248 250 252;
+}
+.dark {
+  --bg: 2 6 23;
+  --fg: 226 232 240;
+  --surface: 15 23 42;
+}
+
+/* app framing */
+html, body, #root { height: 100%; }
+body { background-color: rgb(var(--bg)); color: rgb(var(--fg)); }
+
+/* focus */
+:focus-visible { outline: 3px solid #756BFF; outline-offset: 2px; }
+
+/* skeleton shimmer */
+.skeleton { position: relative; overflow: hidden; }
+.skeleton::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0,
+    rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%);} }

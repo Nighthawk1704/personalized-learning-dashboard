@@ -1,0 +1,106 @@
+{
+  "topics": [
+    {
+      "id": "react-hooks-mastery",
+      "title": "React Hooks Mastery",
+      "description": "Master useState, useEffect, useMemo, and custom hooks with patterns and pitfalls.",
+      "category": "Frontend",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 90,
+      "popularity": 95,
+      "tags": ["react", "hooks", "state"],
+      "thumbnail": "",
+      "learningObjectives": ["State and effects", "Memoization basics", "Custom hooks design"]
+    },
+    {
+      "id": "typescript-essentials",
+      "title": "TypeScript Essentials",
+      "description": "Type safety, generics, utility types, and React with TS.",
+      "category": "Frontend",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 75,
+      "popularity": 88,
+      "tags": ["typescript", "types", "react"]
+    },
+    {
+      "id": "algorithms-two-pointer",
+      "title": "Two-Pointer Pattern",
+      "description": "Solve array problems efficiently with two pointers.",
+      "category": "Algorithms",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 60,
+      "popularity": 80,
+      "tags": ["algorithms", "arrays", "patterns"]
+    },
+    {
+      "id": "db-indexing-101",
+      "title": "Database Indexing 101",
+      "description": "Understand indexes, B-Trees, and query planning.",
+      "category": "Databases",
+      "difficulty": "Advanced",
+      "estimatedMinutes": 70,
+      "popularity": 73,
+      "tags": ["database", "indexing", "sql"]
+    },
+    {
+      "id": "css-architecture",
+      "title": "CSS Architecture",
+      "description": "BEM, utility-first, and scalable CSS strategies.",
+      "category": "Frontend",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 50,
+      "popularity": 78,
+      "tags": ["css", "architecture", "tailwind"]
+    },
+    {
+      "id": "node-rest-api",
+      "title": "Node REST API",
+      "description": "Design and implement RESTful APIs with Node/Express.",
+      "category": "Backend",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 80,
+      "popularity": 82,
+      "tags": ["node", "express", "api"]
+    },
+    {
+      "id": "jwt-auth",
+      "title": "JWT Authentication",
+      "description": "Implement secure JWT auth flows.",
+      "category": "Security",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 55,
+      "popularity": 76,
+      "tags": ["security", "jwt", "auth"]
+    },
+    {
+      "id": "docker-basics",
+      "title": "Docker Basics",
+      "description": "Containerize apps and manage images/containers.",
+      "category": "DevOps",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 65,
+      "popularity": 79,
+      "tags": ["docker", "containers", "devops"]
+    },
+    {
+      "id": "ux-fundamentals",
+      "title": "UX Fundamentals",
+      "description": "Principles of usability, heuristics, and flows.",
+      "category": "Design",
+      "difficulty": "Beginner",
+      "estimatedMinutes": 45,
+      "popularity": 70,
+      "tags": ["ux", "design", "heuristics"]
+    },
+    {
+      "id": "data-visualization",
+      "title": "Data Visualization",
+      "description": "Best practices for charts and dashboards.",
+      "category": "Data Science",
+      "difficulty": "Intermediate",
+      "estimatedMinutes": 75,
+      "popularity": 74,
+      "tags": ["charts", "viz", "recharts"]
+    }
+  ]
+}
