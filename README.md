@@ -2,6 +2,9 @@
 
 An interactive, responsive, and modern **React + Vite** application designed to help learners explore curated topics, manage favorites, and track progress — all persisted locally with a clean, maintainable architecture and production-grade design system.
 
+🚀 **Live Demo:** [View on Vercel](https://personalized-learning-dashboard-orpin.vercel.app/)  
+💻 **GitHub Repository:** [View Source](https://github.com/Nighthawk1704/personalized-learning-dashboard)
+
 ![Screenshot](public/og-cover.png)
 
 ---
