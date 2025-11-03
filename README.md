@@ -1,208 +1,172 @@
 # 📚 Personalized Learning Dashboard
 
-An interactive, responsive, and modern **React + Vite** application designed to help learners explore curated topics, manage favorites, and track progress — all persisted locally with a clean, maintainable architecture and production-grade design system.
+A modern and interactive **React-based learning dashboard** built to help users explore, track, and personalize their learning journey. The project focuses on clean code, beautiful UI/UX, and practical React design patterns.
+
+<p align="center">
+  <img src="public/og-cover.png" alt="Personalized Learning Dashboard — Home screen" width="900" />
+</p>
+
 
 🚀 **Live Demo:** [View on Vercel](https://personalized-learning-dashboard-orpin.vercel.app/)  
 💻 **GitHub Repository:** [View Source](https://github.com/Nighthawk1704/personalized-learning-dashboard)
 
-![Screenshot](public/og-cover.png)
-
 ---
 
-## ✨ Key Features
+## 🚀 How to Run the Project
 
-* 🔍 **Search & Filter** — Real-time debounced search with category and difficulty filters.
-* 🧠 **Personalized Learning** — Add topics to favorites, mark them complete, and track progress visually.
-* 🎯 **Progress Tracker** — Global and per-topic completion stats, persisted via `localStorage`.
-* 💡 **Responsive & Accessible** — Fully mobile-first design with ARIA labels and focus-visible states.
-* ⚡ **Fast & Optimized** — Powered by Vite, memoized components, and optimized rendering with React hooks.
-* 🎨 **Modern UI/UX** — Smooth animations, clean layout, equal-height topic cards, and beautiful visual hierarchy.
-
----
-
-## 🛠️ Tech Stack
-
-| Category         | Technology                                                                                |
-| ---------------- | ----------------------------------------------------------------------------------------- |
-| Framework        | [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)                              |
-| Language         | [TypeScript](https://www.typescriptlang.org/)                                             |
-| Styling          | [TailwindCSS](https://tailwindcss.com/) + [Framer Motion](https://www.framer.com/motion/) |
-| Routing          | [React Router v6](https://reactrouter.com/en/main)                                        |
-| Icons            | [Lucide React](https://lucide.dev/)                                                       |
-| State Management | React Context API + Custom Hooks                                                          |
-| Data Persistence | LocalStorage (wrapped in `useLocalStorage`)                                               |
-| Charts           | [Recharts](https://recharts.org/en-US/) (for progress visualization)                      |
-
----
-
-## 🧩 Project Structure
-
-```
-src/
- ├─ app/                # Root app shell, ErrorBoundary, routing
- ├─ components/
- │   ├─ ui/             # Reusable UI components (Button, Card, SearchBar, etc.)
- │   └─ features/       # Domain-specific components (Topics, Favorites)
- ├─ contexts/           # Global state providers (Theme, Favorites, Progress)
- ├─ hooks/              # Custom reusable hooks
- ├─ pages/              # Route pages (Home, Favorites, TopicDetails)
- ├─ constants/          # Category styling, config constants
- ├─ styles/             # Tailwind globals
- ├─ data/               # Mock data (db.json)
- └─ main.tsx            # App entry point with Router and Providers
-```
-
----
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/personalized-learning-dashboard.git
+git clone https://github.com/Nighthawk1704/personalized-learning-dashboard
 cd personalized-learning-dashboard
 ```
 
-### 2️⃣ Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3️⃣ Start the development server
+### 3. Start the Development Server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Then open your browser and go to:
 
-### 4️⃣ Build for production
+```
+http://localhost:5173/
+```
+
+### 4. Build for Production
 
 ```bash
 npm run build
+```
+
+### 5. Preview the Build
+
+```bash
 npm run preview
 ```
 
 ---
 
-## 🧠 Custom Hooks Implemented
+## 💡 Design Decisions and Reasoning
 
-| Hook              | Description                                              |
-| ----------------- | -------------------------------------------------------- |
-| `useDebounce`     | Delays execution of search/filter for better performance |
-| `useLocalStorage` | Syncs React state with browser localStorage              |
-| `useFavorites`    | Handles favorite topic logic + persistence               |
-| `useProgress`     | Manages progress tracking per topic                      |
-| `useTopics`       | Fetches & caches mock topic data                         |
+### 🧩 Component Structure
 
----
+I designed the app with a **modular component structure** for better scalability and readability. Each part of the project serves a clear purpose:
 
-## 🧪 Testing Checklist
+* **`components/`** → Reusable UI pieces like `TopicCard`, `FilterBar`, and `ProgressBar`
+* **`hooks/`** → Logic like debouncing, local storage management, and progress tracking
+* **`contexts/`** → Centralized state for favorites, themes, and learning progress
+* **`pages/`** → Views like Home, Favorites, and Topic Details
 
-* ✅ Search functionality debounces properly.
-* ✅ Category and difficulty filters work independently and together.
-* ✅ Favorites persist on reload and can be removed.
-* ✅ Topic progress updates dynamically.
-* ✅ Progress tracker reflects completion accurately.
-* ✅ Fully responsive on mobile, tablet, and desktop.
-* ✅ No console errors or build warnings.
+This makes the app easy to maintain and extend.
 
----
+### ⚙️ State Management
 
-## 🎨 Design Philosophy
+I didn’t use Redux intentionally. Instead, I relied on **React Context API + custom hooks**, which keeps the state lightweight while still sharing data across components. For local persistence, I wrapped `localStorage` logic inside a reusable hook.
 
-* **Simplicity meets clarity** — minimalistic UI, clear hierarchy, and focus on readability.
-* **Visual feedback everywhere** — hover states, progress bars, and animations enhance interactivity.
-* **Consistency** — color tokens and spacing standardized using Tailwind theme configuration.
-* **Accessibility first** — keyboard navigation, ARIA attributes, and dark mode support.
-* **Performance** — memoized components and hooks, lazy loading where appropriate.
+### 🎨 UI & UX Choices
 
----
+The design focuses on **simplicity and clarity** — a dark, professional theme using **TailwindCSS** for consistency and **Lucide icons** instead of images for a clean look. The layout uses a grid system with smooth hover transitions and clear feedback.
 
-## 🚀 Deployment
+Accessibility was also considered — ARIA labels, keyboard navigation, and proper color contrast make the app more inclusive.
 
-### **Vercel**
+### 🔍 Data & Filtering
 
-1. Push your project to GitHub.
-2. Go to [Vercel Dashboard](https://vercel.com).
-3. Click **New Project → Import GitHub Repo**.
-4. Framework Preset: `Vite`.
-5. Build Command: `npm run build`
-   Output Directory: `dist`
-6. Click **Deploy** 🚀
+All topics are fetched from a dummy data source and stored locally. I implemented **debounced search** and filtering by category, difficulty, and popularity — ensuring smooth interactions even as data grows.
 
-### **Netlify**
+### 🧱 Routing
 
-1. Go to [Netlify Dashboard](https://www.netlify.com).
-2. Click **Add New Site → Import from GitHub**.
-3. Build Command: `npm run build`
-   Publish Directory: `dist`
-4. Add `_redirects` file under `public/` with:
+The app uses **React Router v6**, with clean navigation:
 
-   ```
-   /* /index.html 200
-   ```
+* `/` → Explore Topics
+* `/favorites` → User's Favorite Topics
+* `/topic/:id` → Topic Details Page
 
 ---
 
-## 🧩 Future Enhancements
+## 🧠 Challenges and Solutions
 
-* 📊 Export progress as downloadable PDF report
-* 🏅 Add learning badges / achievements system
-* 🔔 Toast notifications with undo actions
-* 🌍 Multi-language support (i18n)
-* 🧠 AI-powered learning path suggestions
-* 🕽️ Keyboard shortcuts modal
-* 💾 Offline PWA support
+### 1. Managing State Across Multiple Pages
 
----
+Keeping track of favorites and progress without Redux was tricky. I solved this using **React Context** and **custom hooks** that sync data with localStorage.
 
-## 🧠 Challenges & Solutions
+### 2. Search Performance
 
-| Challenge                 | Solution                                                     |
-| ------------------------- | ------------------------------------------------------------ |
-| Uneven card heights       | Used `auto-rows-[1fr]` grid and `h-full` flex cards          |
-| Left-aligned details page | Added centered container with `max-w-4xl`                    |
-| TypeScript strict errors  | Narrowed null/undefined values with safe checks              |
-| Performance optimization  | Applied `useMemo`, `useCallback`, and `React.memo`           |
-| Accessibility             | Added ARIA labels, focus-visible styles, and skip navigation |
+Instant filtering caused lag when typing quickly. I implemented a **useDebounce** hook to delay the filter logic, improving responsiveness.
 
----
+### 3. Making the UI Visually Consistent
 
-## 📈 Performance & Accessibility
+Card sizes and layouts needed refinement to look balanced. I used Tailwind’s grid and flex utilities to make the design fully responsive and uniform.
 
-| Metric                 | Target                    |
-| ---------------------- | ------------------------- |
-| Lighthouse Performance | **>90**                   |
-| Accessibility          | **WCAG 2.1 AA Compliant** |
-| First Load (dev build) | < 2s                      |
-| No console warnings    | ✅                         |
+### 4. Handling Local Storage Safely
+
+LocalStorage can cause issues on the first render. I wrapped its logic in a safe hook that checks for window availability before reading/writing data.
+
+### 5. Version Conflicts and Module Errors
+
+There were issues with React and Vite module types during setup. I fixed these by aligning dependency versions and switching configuration files to `.cjs` where required.
 
 ---
 
-## 🧹 Best Practices Followed
+## ⚙️ Tech Stack
 
-* **Component-based modular design**
-* **Clean, readable code comments**
-* **Strict TypeScript typing**
-* **ESLint + Prettier compatible**
-* **No localStorage directly in components**
-* **Meaningful git commit messages**
+| Category   | Technology                      |
+| ---------- | ------------------------------- |
+| Framework  | React (Vite + TypeScript)       |
+| Styling    | TailwindCSS                     |
+| Routing    | React Router v6                 |
+| Icons      | Lucide React                    |
+| State      | Context API + Custom Hooks      |
+| Data       | LocalStorage (Persistent State) |
+| Animations | Framer Motion                   |
+| Charts     | Recharts                        |
+
+---
+
+## 🗂 Folder Structure
+
+```
+src/
+├── assets/
+├── components/
+│   ├── features/
+│   ├── layout/
+│   ├── ui/
+├── constants/
+├── contexts/
+├── hooks/
+├── pages/
+├── services/
+├── styles/
+├── types/
+└── utils/
+```
+
+---
+
+## ✨ Future Enhancements
+
+* Add user authentication for personalized dashboards
+* Sync data with a real backend
+* Add dark/light mode toggle
+* Include topic completion analytics
 
 ---
 
 ## 👨‍💻 Author
 
 **Vedang Sai Rath**
-Frontend Developer — React • TypeScript • UI/UX
-📍 Delhi, India
+B.Tech (ECE), Delhi — Passionate about creating intuitive, functional, and scalable digital experiences.
 
-🔗 [LinkedIn](https://www.linkedin.com/in/vedang-sai-rath/) | [GitHub](https://github.com/Nighthawk1704)
+🔗 **GitHub:** [https://github.com/Nighthawk1704](https://github.com/)
+✉️ **Email:** [vedangrath@gmail.com](mailto:vedangrath@gmail.com)
 
 ---
 
-## 🏁 License
-
-MIT License © 2025 Vedang Sai Rath
-Feel free to fork and build upon this project.
+> *A clean, minimal dashboard designed to make learning more personal and engaging — built with care, attention to detail, and a touch of creativity.*
