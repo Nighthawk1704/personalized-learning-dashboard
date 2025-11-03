@@ -1,73 +1,205 @@
-# React + TypeScript + Vite
+# 📚 Personalized Learning Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive, responsive, and modern **React + Vite** application designed to help learners explore curated topics, manage favorites, and track progress — all persisted locally with a clean, maintainable architecture and production-grade design system.
 
-Currently, two official plugins are available:
+![Screenshot](public/og-cover.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* 🔍 **Search & Filter** — Real-time debounced search with category and difficulty filters.
+* 🧠 **Personalized Learning** — Add topics to favorites, mark them complete, and track progress visually.
+* 🎯 **Progress Tracker** — Global and per-topic completion stats, persisted via `localStorage`.
+* 💡 **Responsive & Accessible** — Fully mobile-first design with ARIA labels and focus-visible states.
+* ⚡ **Fast & Optimized** — Powered by Vite, memoized components, and optimized rendering with React hooks.
+* 🎨 **Modern UI/UX** — Smooth animations, clean layout, equal-height topic cards, and beautiful visual hierarchy.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Category         | Technology                                                                                |
+| ---------------- | ----------------------------------------------------------------------------------------- |
+| Framework        | [React 18](https://react.dev/) + [Vite](https://vitejs.dev/)                              |
+| Language         | [TypeScript](https://www.typescriptlang.org/)                                             |
+| Styling          | [TailwindCSS](https://tailwindcss.com/) + [Framer Motion](https://www.framer.com/motion/) |
+| Routing          | [React Router v6](https://reactrouter.com/en/main)                                        |
+| Icons            | [Lucide React](https://lucide.dev/)                                                       |
+| State Management | React Context API + Custom Hooks                                                          |
+| Data Persistence | LocalStorage (wrapped in `useLocalStorage`)                                               |
+| Charts           | [Recharts](https://recharts.org/en-US/) (for progress visualization)                      |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🧩 Project Structure
+
+```
+src/
+ ├─ app/                # Root app shell, ErrorBoundary, routing
+ ├─ components/
+ │   ├─ ui/             # Reusable UI components (Button, Card, SearchBar, etc.)
+ │   └─ features/       # Domain-specific components (Topics, Favorites)
+ ├─ contexts/           # Global state providers (Theme, Favorites, Progress)
+ ├─ hooks/              # Custom reusable hooks
+ ├─ pages/              # Route pages (Home, Favorites, TopicDetails)
+ ├─ constants/          # Category styling, config constants
+ ├─ styles/             # Tailwind globals
+ ├─ data/               # Mock data (db.json)
+ └─ main.tsx            # App entry point with Router and Providers
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## ⚙️ Installation & Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/personalized-learning-dashboard.git
+cd personalized-learning-dashboard
 ```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Start the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### 4️⃣ Build for production
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## 🧠 Custom Hooks Implemented
+
+| Hook              | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `useDebounce`     | Delays execution of search/filter for better performance |
+| `useLocalStorage` | Syncs React state with browser localStorage              |
+| `useFavorites`    | Handles favorite topic logic + persistence               |
+| `useProgress`     | Manages progress tracking per topic                      |
+| `useTopics`       | Fetches & caches mock topic data                         |
+
+---
+
+## 🧪 Testing Checklist
+
+* ✅ Search functionality debounces properly.
+* ✅ Category and difficulty filters work independently and together.
+* ✅ Favorites persist on reload and can be removed.
+* ✅ Topic progress updates dynamically.
+* ✅ Progress tracker reflects completion accurately.
+* ✅ Fully responsive on mobile, tablet, and desktop.
+* ✅ No console errors or build warnings.
+
+---
+
+## 🎨 Design Philosophy
+
+* **Simplicity meets clarity** — minimalistic UI, clear hierarchy, and focus on readability.
+* **Visual feedback everywhere** — hover states, progress bars, and animations enhance interactivity.
+* **Consistency** — color tokens and spacing standardized using Tailwind theme configuration.
+* **Accessibility first** — keyboard navigation, ARIA attributes, and dark mode support.
+* **Performance** — memoized components and hooks, lazy loading where appropriate.
+
+---
+
+## 🚀 Deployment
+
+### **Vercel**
+
+1. Push your project to GitHub.
+2. Go to [Vercel Dashboard](https://vercel.com).
+3. Click **New Project → Import GitHub Repo**.
+4. Framework Preset: `Vite`.
+5. Build Command: `npm run build`
+   Output Directory: `dist`
+6. Click **Deploy** 🚀
+
+### **Netlify**
+
+1. Go to [Netlify Dashboard](https://www.netlify.com).
+2. Click **Add New Site → Import from GitHub**.
+3. Build Command: `npm run build`
+   Publish Directory: `dist`
+4. Add `_redirects` file under `public/` with:
+
+   ```
+   /* /index.html 200
+   ```
+
+---
+
+## 🧩 Future Enhancements
+
+* 📊 Export progress as downloadable PDF report
+* 🏅 Add learning badges / achievements system
+* 🔔 Toast notifications with undo actions
+* 🌍 Multi-language support (i18n)
+* 🧠 AI-powered learning path suggestions
+* 🕽️ Keyboard shortcuts modal
+* 💾 Offline PWA support
+
+---
+
+## 🧠 Challenges & Solutions
+
+| Challenge                 | Solution                                                     |
+| ------------------------- | ------------------------------------------------------------ |
+| Uneven card heights       | Used `auto-rows-[1fr]` grid and `h-full` flex cards          |
+| Left-aligned details page | Added centered container with `max-w-4xl`                    |
+| TypeScript strict errors  | Narrowed null/undefined values with safe checks              |
+| Performance optimization  | Applied `useMemo`, `useCallback`, and `React.memo`           |
+| Accessibility             | Added ARIA labels, focus-visible styles, and skip navigation |
+
+---
+
+## 📈 Performance & Accessibility
+
+| Metric                 | Target                    |
+| ---------------------- | ------------------------- |
+| Lighthouse Performance | **>90**                   |
+| Accessibility          | **WCAG 2.1 AA Compliant** |
+| First Load (dev build) | < 2s                      |
+| No console warnings    | ✅                         |
+
+---
+
+## 🧹 Best Practices Followed
+
+* **Component-based modular design**
+* **Clean, readable code comments**
+* **Strict TypeScript typing**
+* **ESLint + Prettier compatible**
+* **No localStorage directly in components**
+* **Meaningful git commit messages**
+
+---
+
+## 👨‍💻 Author
+
+**Vedang Sai Rath**
+Frontend Developer — React • TypeScript • UI/UX
+📍 Delhi, India
+
+🔗 [LinkedIn](https://www.linkedin.com/in/vedang-sai-rath/) | [GitHub](https://github.com/Nighthawk1704)
+
+---
+
+## 🏁 License
+
+MIT License © 2025 Vedang Sai Rath
+Feel free to fork and build upon this project.
